@@ -1,0 +1,310 @@
+<!--
+  ============================================================================
+  FRIENDS WITHOUT BORDERS CAMEROON (FWBC) — Contact Page (contact.html)
+  ============================================================================
+  Purpose:
+    Displays all official organization contact channels:
+    - WhatsApp (3 coordinator lines from the poster)
+    - Email (fwnborg@gmail.com, managed in js/config.js)
+    - LinkedIn & Facebook (placeholder links managed in js/config.js)
+    - Physical Meetup Location (CIBEC, Douala, Cameroon)
+    - Interactive message form connected to initContactForm() in js/main.js
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic metadata for character encoding and mobile responsiveness -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Contact Friends Without Borders Cameroon (FWBC) via WhatsApp, Email (fwnborg@gmail.com), LinkedIn, or Facebook in Douala, Cameroon."
+  >
+  <title>Friends Without Borders Cameroon (FWBC) | Contact</title>
+
+  <!-- Organization logo used as browser tab icon (favicon) -->
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg">
+
+  <!-- Modern Google Font with clean fallbacks defined in css/style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Shared stylesheet controlling layout, colors, and responsive design -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       SITE HEADER & NAVIGATION BAR
+       Shared top bar with organization logo, page links, and mobile menu toggle.
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img
+          src="assets/images/logo.jpeg"
+          alt="Friends Without Borders Cameroon official globe and hands logo"
+          class="brand__logo"
+        >
+        <div class="brand__text">
+          <span class="brand__name">Friends Without Borders</span>
+          <span class="brand__tagline">Cameroon (FWBC) • Douala</span>
+        </div>
+      </a>
+
+      <!-- Hamburger toggle button shown only on mobile screens -->
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <!-- Main navigation links (active class is updated by js/main.js) -->
+      <nav aria-label="Main Navigation">
+        <ul id="nav-menu" class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="work.html" class="nav-link">Our Work</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+          <li><a href="volunteer.html" class="nav-link nav-link--cta">Call for Volunteers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         PAGE HEADER BANNER
+         Welcomes partners, donors, and volunteers who want to get in touch.
+         ====================================================================== -->
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-hero__title">Contact Friends Without Borders</h1>
+        <p class="page-hero__subtitle">
+          Reach out to collaborate, support our community initiatives, or join
+          our volunteer network in Douala, Cameroon.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         OFFICIAL CONTACT CHANNELS & MESSAGE FORM
+         Left column: WhatsApp, Email, LinkedIn, Facebook, and Location cards.
+         Right column: Interactive contact form (#contact-form).
+         ====================================================================== -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="grid-2" style="align-items: start;">
+
+          <!-- Left Column: Direct Organization Contact Channels -->
+          <div style="display: grid; gap: 1.4rem;">
+            <!-- WhatsApp Card (anchor #whatsapp allows direct linking from footer) -->
+            <article id="whatsapp" class="card">
+              <div class="contact-item" style="margin-bottom: 1rem;">
+                <div class="contact-item__icon contact-item__icon--whatsapp" aria-hidden="true">
+                  WA
+                </div>
+                <div>
+                  <h2 class="pillar-card__title">WhatsApp Coordinator Lines</h2>
+                  <p class="pillar-card__text">
+                    Tap any official number below to start a direct WhatsApp chat.
+                  </p>
+                </div>
+              </div>
+              <!-- Dynamically populated with all 3 numbers from js/config.js -->
+              <div
+                data-config="whatsapp-list"
+                style="display: flex; flex-wrap: wrap; gap: 0.65rem;"
+              ></div>
+            </article>
+
+            <!-- Email Card -->
+            <article class="card">
+              <div class="contact-item">
+                <div class="contact-item__icon" aria-hidden="true">@</div>
+                <div>
+                  <h2 class="pillar-card__title">Official Email</h2>
+                  <p class="pillar-card__text" style="margin-bottom: 0.65rem;">
+                    For partnerships, donations, and official inquiries:
+                  </p>
+                  <a
+                    href="mailto:fwnborg@gmail.com"
+                    data-config="email"
+                    data-show-value="true"
+                    class="btn btn--outline"
+                  >
+                    fwnborg@gmail.com
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Social Media Card (LinkedIn & Facebook placeholders wired to config.js) -->
+            <article class="card">
+              <div class="contact-item" style="margin-bottom: 1rem;">
+                <div class="contact-item__icon" aria-hidden="true">in</div>
+                <div>
+                  <h2 class="pillar-card__title">Social Media (LinkedIn &amp; Facebook)</h2>
+                  <p class="pillar-card__text">
+                    Follow our latest updates, outreach drives, and impact stories.
+                    (Replace the LinkedIn and Facebook links inside <code>js/config.js</code>.)
+                  </p>
+                </div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                <a href="#" data-config="linkedin" class="btn btn--primary">
+                  Visit LinkedIn Page
+                </a>
+                <a href="#" data-config="facebook" class="btn btn--outline">
+                  Visit Facebook Page
+                </a>
+              </div>
+            </article>
+
+            <!-- Physical Hub Card -->
+            <article class="card">
+              <div class="contact-item">
+                <div class="contact-item__icon" aria-hidden="true">CM</div>
+                <div>
+                  <h2 class="pillar-card__title">Meetup Hub &amp; Location</h2>
+                  <p class="pillar-card__text">
+                    <strong>CIBEC, Douala, Cameroon</strong><br>
+                    Serving communities across Douala through collective action.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right Column: Interactive Contact Form -->
+          <div>
+            <form id="contact-form" class="card" novalidate>
+              <span class="section-badge">Send a Message</span>
+              <h2 class="pillar-card__title" style="font-size: 1.4rem; margin-bottom: 0.4rem;">
+                Write to Us Directly
+              </h2>
+              <p class="pillar-card__text" style="margin-bottom: 1.4rem;">
+                Complete the form below to prepare your message for instant WhatsApp
+                delivery, or email us directly at
+                <a href="mailto:fwnborg@gmail.com" data-config="email" style="color: var(--color-primary); font-weight: 700; text-decoration: underline;">
+                  fwnborg@gmail.com
+                </a>.
+              </p>
+
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Your Name *</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  class="form-control"
+                  placeholder="Enter your full name"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Your Email or Phone</label>
+                <input
+                  type="text"
+                  id="contact-email"
+                  name="email"
+                  class="form-control"
+                  placeholder="e.g., name@example.com or +237 6XX XX XX XX"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject" class="form-label">Subject</label>
+                <input
+                  type="text"
+                  id="contact-subject"
+                  name="subject"
+                  class="form-control"
+                  placeholder="e.g., Partnership, Donation, Volunteering"
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Message *</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  class="form-control"
+                  placeholder="Write your message here..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn--green" style="width: 100%;">
+                Prepare Message &amp; Send on WhatsApp
+              </button>
+
+              <!-- Confirmation or error alert managed by initContactForm() in js/main.js -->
+              <div id="contact-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER
+       Organization summary, page links, and social links populated from config.js.
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <h3 class="footer__title">Friends Without Borders Cameroon (FWBC)</h3>
+          <p>
+            Together for a more united, caring and inclusive society. Serving Douala
+            through care for the elderly, volunteerism, sensitization, and empowerment.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer__title">Quick Links</h3>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Our Work</a></li>
+            <li><a href="volunteer.html">Call for Volunteers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__title">Connect With Us</h3>
+          <ul class="footer__links">
+            <li><a href="#" data-config="linkedin">LinkedIn</a></li>
+            <li><a href="#" data-config="facebook">Facebook</a></li>
+            <li><a href="#" data-config="email" data-show-value="true">fwnborg@gmail.com</a></li>
+            <li><a href="contact.html#whatsapp">WhatsApp Lines</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        &copy; <span data-config="year">2026</span> Friends Without Borders Cameroon (FWBC).
+        Together, We Make a Difference.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Load configuration first, then main interactive JavaScript -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

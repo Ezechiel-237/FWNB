@@ -1,0 +1,402 @@
+<!--
+  ============================================================================
+  FRIENDS WITHOUT BORDERS CAMEROON (FWBC) — Home Page (index.html)
+  ============================================================================
+  Purpose:
+    Main entry page for visitors. Introduces the organization, displays the
+    official 4 Pillars, shares the Vision, Mission & Core Values from the team
+    banner, previews community work, and invites visitors to volunteer.
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic metadata for character encoding and mobile responsiveness -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Friends Without Borders Cameroon (FWBC) — Together for a more united, caring and inclusive society in Douala, Cameroon."
+  >
+  <title>Friends Without Borders Cameroon (FWBC) | Home</title>
+
+  <!-- Organization logo used as browser tab icon (favicon) -->
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg">
+
+  <!-- Modern Google Font with clean fallbacks defined in css/style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Shared stylesheet controlling layout, colors, and responsive design -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       SITE HEADER & NAVIGATION BAR
+       Shared top bar with organization logo, page links, and mobile menu toggle.
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <!-- Brand logo and name linking back to Home -->
+      <a href="index.html" class="brand">
+        <img
+          src="assets/images/logo.jpeg"
+          alt="Friends Without Borders Cameroon official globe and hands logo"
+          class="brand__logo"
+        >
+        <div class="brand__text">
+          <span class="brand__name">Friends Without Borders</span>
+          <span class="brand__tagline">Cameroon (FWBC) • Douala</span>
+        </div>
+      </a>
+
+      <!-- Hamburger toggle button shown only on mobile screens -->
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <!-- Main navigation links (active class is set automatically by js/main.js) -->
+      <nav aria-label="Main Navigation">
+        <ul id="nav-menu" class="nav-menu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="work.html" class="nav-link">Our Work</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="volunteer.html" class="nav-link nav-link--cta">Call for Volunteers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION
+         Top welcome banner introducing FWBC, its motto, and primary buttons.
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="hero__pill">Douala, Cameroon • Recruitment Open</span>
+          <h1 class="hero__title">
+            Together for a More United, Caring &amp; Inclusive Society
+          </h1>
+          <p class="hero__subtitle">
+            <strong>Friends Without Borders Cameroon (FWBC)</strong> brings passionate
+            volunteers together to care for the elderly and vulnerable, empower youth,
+            and build cleaner, healthier neighborhoods across Douala.
+          </p>
+          <div class="hero__actions">
+            <a href="volunteer.html" class="btn btn--red">Join as a Volunteer</a>
+            <a href="work.html" class="btn btn--outline-white">See Our Work</a>
+          </div>
+        </div>
+
+        <!-- Team banner photo card -->
+        <div class="hero__media">
+          <div class="hero__image-card">
+            <img
+              src="assets/images/team-banner.jpeg"
+              alt="Friends Without Borders Cameroon volunteers holding the official FWBC banner in Douala"
+            >
+            <div class="hero__caption">
+              "Your Time. Your Commitment. A Greater Impact." — FWBC Team, Douala
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         OUR 4 PILLARS SECTION
+         Displays the four foundational pillars featured on the official poster.
+         ====================================================================== -->
+    <section id="pillars" class="section section--white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">What Guides Us</span>
+          <h2 class="section-title">Our 4 Pillars</h2>
+          <p class="section-subtitle">
+            Every project, community outreach, and volunteer mobilization at FWBC
+            is built on four core pillars.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <!-- Pillar 1: Care for the Elderly & Vulnerable -->
+          <article class="card pillar-card">
+            <div class="pillar-card__icon" aria-hidden="true">01</div>
+            <h3 class="pillar-card__title">Care for the Elderly &amp; Vulnerable</h3>
+            <p class="pillar-card__text">
+              Supporting and improving the wellbeing, dignity, and daily care of
+              elderly persons and vulnerable members of our community.
+            </p>
+          </article>
+
+          <!-- Pillar 2: Volunteerism -->
+          <article class="card pillar-card pillar-card--red">
+            <div class="pillar-card__icon" aria-hidden="true">02</div>
+            <h3 class="pillar-card__title">Volunteerism</h3>
+            <p class="pillar-card__text">
+              Fostering a strong culture of volunteerism, social responsibility,
+              and hands-on service for cleaner and safer neighborhoods.
+            </p>
+          </article>
+
+          <!-- Pillar 3: Sensitization -->
+          <article class="card pillar-card pillar-card--green">
+            <div class="pillar-card__icon" aria-hidden="true">03</div>
+            <h3 class="pillar-card__title">Sensitization</h3>
+            <p class="pillar-card__text">
+              Engaging residents, shopkeepers, and youth directly on hygiene,
+              public health, environmental stewardship, and social cohesion.
+            </p>
+          </article>
+
+          <!-- Pillar 4: Empowerment -->
+          <article class="card pillar-card pillar-card--gold">
+            <div class="pillar-card__icon" aria-hidden="true">04</div>
+            <h3 class="pillar-card__title">Empowerment</h3>
+            <p class="pillar-card__text">
+              Empowering young people and community members with practical skills,
+              opportunities, and leadership capacity to thrive.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VISION, MISSION & CORE VALUES SECTION
+         Transcribed from the official FWBC team banner.
+         ====================================================================== -->
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Who We Are</span>
+          <h2 class="section-title">Vision, Mission &amp; Core Values</h2>
+          <p class="section-subtitle">
+            Grounded in compassion, collective action, and accountable community service.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Left column: Vision + Core Values -->
+          <div style="display: grid; gap: 1.75rem;">
+            <article class="card">
+              <span class="section-badge">Our Vision</span>
+              <h3 class="pillar-card__title" style="margin-bottom: 0.6rem;">
+                A Compassionate &amp; Empowered Community
+              </h3>
+              <p class="pillar-card__text">
+                To build a diversified, compassionate, and empowered community where
+                youth thrive, the elderly are cared for, and sustainable development
+                is achieved through collective action.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="section-badge">Core Values</span>
+              <h3 class="pillar-card__title">Principles We Live By</h3>
+              <div class="values-list">
+                <span class="value-chip">Volunteerism</span>
+                <span class="value-chip">Compassion</span>
+                <span class="value-chip">Equity &amp; Justice</span>
+                <span class="value-chip">Collaboration</span>
+                <span class="value-chip">Transparency &amp; Accountability</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right column: Mission bullet points -->
+          <article class="card">
+            <span class="section-badge">Our Mission</span>
+            <h3 class="pillar-card__title" style="margin-bottom: 0.5rem;">
+              Turning Compassion Into Action
+            </h3>
+            <ul class="mission-list">
+              <li>
+                Promote community development through inclusive programs and initiatives.
+              </li>
+              <li>
+                Empower young people with skills, opportunities, and leadership capacity.
+              </li>
+              <li>
+                Foster a culture of volunteerism and social responsibility.
+              </li>
+              <li>
+                Support and improve the wellbeing of the elderly.
+              </li>
+              <li>
+                Create lasting positive impact through collaboration and service.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FEATURED WORK PREVIEW SECTION
+         Shows 3 real activity photos (clicking opens the lightbox preview).
+         ====================================================================== -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">In the Field</span>
+          <h2 class="section-title">Some of Our Work Done</h2>
+          <p class="section-subtitle">
+            From neighborhood sanitation drives to direct community outreach across Douala.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="gallery-card">
+            <div class="gallery-card__img-wrap">
+              <img
+                src="assets/images/cleanup-drainage.jpeg"
+                alt="FWBC volunteers clearing plastic and debris from roadside drainage"
+              >
+            </div>
+            <div class="gallery-card__body">
+              <span class="gallery-card__tag">Sanitation Drive</span>
+              <h3 class="gallery-card__title">Drainage &amp; Street Cleanup</h3>
+              <p class="gallery-card__desc">
+                Volunteers clearing waste from local waterways to keep neighborhoods healthy.
+              </p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="gallery-card__img-wrap">
+              <img
+                src="assets/images/outreach-hardware-shop.jpeg"
+                alt="FWBC volunteer speaking with a local shop owner during community outreach"
+              >
+            </div>
+            <div class="gallery-card__body">
+              <span class="gallery-card__tag">Sensitization</span>
+              <h3 class="gallery-card__title">Local Business Outreach</h3>
+              <p class="gallery-card__desc">
+                One-on-one community engagement promoting hygiene and shared responsibility.
+              </p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="gallery-card__img-wrap">
+              <img
+                src="assets/images/team-cleanup-group.jpeg"
+                alt="Group of FWBC volunteers standing with collected waste bags after a cleanup"
+              >
+            </div>
+            <div class="gallery-card__body">
+              <span class="gallery-card__tag">Collective Action</span>
+              <h3 class="gallery-card__title">United Volunteer Team</h3>
+              <p class="gallery-card__desc">
+                Volunteers celebrating a successful community cleanup with bags of collected waste.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div style="text-align: center; margin-top: 2.25rem;">
+          <a href="work.html" class="btn btn--primary">View All Work Photos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VOLUNTEER CALL-TO-ACTION BANNER
+         Invites visitors to join the ongoing volunteer recruitment drive.
+         ====================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <h2 class="cta-banner__title">Be Part of Our Mission!</h2>
+          <p class="cta-banner__text">
+            Our recruitment is open and ongoing. Join us in building a stronger and
+            healthier community while promoting social cohesion in Douala.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem;">
+            <a href="volunteer.html" class="btn btn--red">Call for Volunteers</a>
+            <a href="contact.html" class="btn btn--outline-white">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER
+       Organization summary, page links, and social links populated from config.js.
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <h3 class="footer__title">Friends Without Borders Cameroon (FWBC)</h3>
+          <p>
+            Together for a more united, caring and inclusive society. Serving Douala
+            through care for the elderly, volunteerism, sensitization, and empowerment.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer__title">Quick Links</h3>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Our Work</a></li>
+            <li><a href="volunteer.html">Call for Volunteers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__title">Connect With Us</h3>
+          <ul class="footer__links">
+            <li><a href="#" data-config="linkedin">LinkedIn</a></li>
+            <li><a href="#" data-config="facebook">Facebook</a></li>
+            <li><a href="#" data-config="email" data-show-value="true">Email Us</a></li>
+            <li><a href="contact.html#whatsapp">WhatsApp Lines</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        &copy; <span data-config="year">2026</span> Friends Without Borders Cameroon (FWBC).
+        Together, We Make a Difference.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       FULLSCREEN PHOTO LIGHTBOX MODAL
+       Populated dynamically by initLightbox() in js/main.js when clicking a photo.
+       ======================================================================== -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Photo Preview">
+    <div class="lightbox__dialog">
+      <button id="lightbox-close" class="lightbox__close" type="button" aria-label="Close preview">
+        &times;
+      </button>
+      <img id="lightbox-img" class="lightbox__img" src="" alt="">
+      <div id="lightbox-caption" class="lightbox__caption"></div>
+    </div>
+  </div>
+
+  <!-- Load configuration first, then main interactive JavaScript -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

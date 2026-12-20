@@ -1,0 +1,335 @@
+<!--
+  ============================================================================
+  FRIENDS WITHOUT BORDERS CAMEROON (FWBC) — Call for Volunteers (volunteer.html)
+  ============================================================================
+  Purpose:
+    Displays the official Call for Volunteers poster as an open and ongoing
+    recruitment campaign, outlines how volunteers can serve across the 4 Pillars,
+    and provides a registration form connected to WhatsApp via js/main.js.
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic metadata for character encoding and mobile responsiveness -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Join Friends Without Borders Cameroon (FWBC) as a volunteer. Ongoing recruitment in Douala — your time and commitment create a greater impact."
+  >
+  <title>Friends Without Borders Cameroon (FWBC) | Call for Volunteers</title>
+
+  <!-- Organization logo used as browser tab icon (favicon) -->
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg">
+
+  <!-- Modern Google Font with clean fallbacks defined in css/style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Shared stylesheet controlling layout, colors, and responsive design -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       SITE HEADER & NAVIGATION BAR
+       Shared top bar with organization logo, page links, and mobile menu toggle.
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img
+          src="assets/images/logo.jpeg"
+          alt="Friends Without Borders Cameroon official globe and hands logo"
+          class="brand__logo"
+        >
+        <div class="brand__text">
+          <span class="brand__name">Friends Without Borders</span>
+          <span class="brand__tagline">Cameroon (FWBC) • Douala</span>
+        </div>
+      </a>
+
+      <!-- Hamburger toggle button shown only on mobile screens -->
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <!-- Main navigation links (active class is updated by js/main.js) -->
+      <nav aria-label="Main Navigation">
+        <ul id="nav-menu" class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="work.html" class="nav-link">Our Work</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="volunteer.html" class="nav-link nav-link--cta active">Call for Volunteers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         PAGE HEADER BANNER
+         Welcomes prospective volunteers and states our open recruitment status.
+         ====================================================================== -->
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-hero__title">Call for Volunteers</h1>
+        <p class="page-hero__subtitle">
+          Be part of our mission! Let&rsquo;s work together for a stronger and healthier
+          community while promoting social cohesion in Douala.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         OFFICIAL POSTER & ONGOING RECRUITMENT DETAILS
+         Left column: official Call for Volunteers poster image.
+         Right column: open recruitment status, location, motto, & WhatsApp links.
+         ====================================================================== -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="grid-2" style="align-items: center;">
+          <!-- Official recruitment poster from assets/images -->
+          <div class="poster-frame">
+            <img
+              src="assets/images/call-for-volunteers-poster.jpeg"
+              alt="Friends Without Borders Cameroon Call for Volunteers poster showing 4 pillars and contact numbers"
+            >
+          </div>
+
+          <!-- Recruitment details & direct WhatsApp buttons -->
+          <div>
+            <div class="status-pill">
+              <span class="status-pill__dot" aria-hidden="true"></span>
+              Open &amp; Ongoing Volunteer Recruitment
+            </div>
+
+            <h2 class="section-title">Your Time. Your Commitment. A Greater Impact.</h2>
+            <p class="section-subtitle" style="margin-bottom: 1.5rem;">
+              Friends Without Borders Cameroon (FWBC) welcomes new volunteers all year
+              round. Whether you are a student, professional, or community leader,
+              your hands and heart can make a lasting difference.
+            </p>
+
+            <!-- Summary card of key details from the official poster -->
+            <div class="card" style="margin-bottom: 1.5rem;">
+              <h3 class="pillar-card__title" style="margin-bottom: 0.75rem;">
+                Recruitment &amp; Meetup Hub
+              </h3>
+              <ul class="mission-list">
+                <li><strong>Status:</strong> Open &amp; ongoing — join anytime</li>
+                <li><strong>Primary Meetup Location:</strong> CIBEC, Douala, Cameroon</li>
+                <li><strong>Featured Recruitment Poster:</strong> Launched Sunday, 8th November 2026 at 4:00 PM</li>
+                <li><strong>Motto:</strong> Together, We Make a Difference</li>
+              </ul>
+            </div>
+
+            <h3 class="pillar-card__title" style="margin-bottom: 0.75rem;">
+              Reach Our Volunteer Coordinators on WhatsApp
+            </h3>
+            <!-- Dynamically filled with all 3 WhatsApp numbers by applySiteConfigLinks() -->
+            <div
+              data-config="whatsapp-list"
+              style="display: flex; flex-wrap: wrap; gap: 0.75rem;"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HOW YOU CAN HELP (ALIGNED WITH OUR 4 PILLARS)
+         Helps new volunteers choose where they want to contribute.
+         ====================================================================== -->
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Where You Fit In</span>
+          <h2 class="section-title">Volunteer Areas Across Our 4 Pillars</h2>
+          <p class="section-subtitle">
+            Every volunteer brings unique strengths. Choose one or more areas below.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card pillar-card">
+            <h3 class="pillar-card__title">Care for the Elderly &amp; Vulnerable</h3>
+            <p class="pillar-card__text">
+              Join outreach visits, distribute essentials, and offer companionship
+              to elderly neighbors and vulnerable households.
+            </p>
+          </article>
+
+          <article class="card pillar-card pillar-card--red">
+            <h3 class="pillar-card__title">Community Cleanups (Volunteerism)</h3>
+            <p class="pillar-card__text">
+              Participate in street sweeping, drainage clearing, and neighborhood
+              sanitation drives across Douala.
+            </p>
+          </article>
+
+          <article class="card pillar-card pillar-card--green">
+            <h3 class="pillar-card__title">Public Sensitization</h3>
+            <p class="pillar-card__text">
+              Speak with local traders, families, and youth about hygiene, waste
+              management, and healthier community habits.
+            </p>
+          </article>
+
+          <article class="card pillar-card pillar-card--gold">
+            <h3 class="pillar-card__title">Youth Empowerment</h3>
+            <p class="pillar-card__text">
+              Support skills workshops, mentorship, event coordination, and youth
+              leadership activities.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VOLUNTEER APPLICATION FORM
+         IDs (#volunteer-form, #vol-name, #vol-phone, #vol-pillar, #vol-message,
+         #volunteer-feedback) connect directly to initVolunteerForm() in js/main.js.
+         ====================================================================== -->
+    <section id="apply" class="section section--white">
+      <div class="container" style="max-width: 780px;">
+        <div class="section-header">
+          <span class="section-badge">Sign Up Today</span>
+          <h2 class="section-title">Volunteer Interest Form</h2>
+          <p class="section-subtitle">
+            Fill out your details below to generate a ready-to-send WhatsApp
+            introduction for our volunteer coordination team.
+          </p>
+        </div>
+
+        <form id="volunteer-form" class="card" novalidate>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="vol-name" class="form-label">Full Name *</label>
+              <input
+                type="text"
+                id="vol-name"
+                name="name"
+                class="form-control"
+                placeholder="e.g., Jean Paul Mbarga"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="vol-phone" class="form-label">Phone / WhatsApp Number *</label>
+              <input
+                type="tel"
+                id="vol-phone"
+                name="phone"
+                class="form-control"
+                placeholder="e.g., +237 6XX XX XX XX"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="vol-pillar" class="form-label">Preferred Pillar / Team</label>
+            <select id="vol-pillar" name="pillar" class="form-control">
+              <option value="Care for the Elderly & Vulnerable">
+                Care for the Elderly &amp; Vulnerable
+              </option>
+              <option value="Volunteerism & Community Cleanups">
+                Volunteerism &amp; Community Cleanups
+              </option>
+              <option value="Sensitization & Outreach">
+                Sensitization &amp; Outreach
+              </option>
+              <option value="Youth Empowerment & Skills">
+                Youth Empowerment &amp; Skills
+              </option>
+              <option value="Any Area Needed">Any Area Needed</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="vol-message" class="form-label">
+              Availability or Skills You Would Like to Share
+            </label>
+            <textarea
+              id="vol-message"
+              name="message"
+              class="form-control"
+              placeholder="Tell us when you are usually available (e.g., weekends) or how you want to help..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--red" style="width: 100%;">
+            Submit &amp; Connect via WhatsApp
+          </button>
+
+          <!-- Confirmation or validation error message displayed by js/main.js -->
+          <div id="volunteer-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER
+       Organization summary, page links, and social links populated from config.js.
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <h3 class="footer__title">Friends Without Borders Cameroon (FWBC)</h3>
+          <p>
+            Together for a more united, caring and inclusive society. Serving Douala
+            through care for the elderly, volunteerism, sensitization, and empowerment.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer__title">Quick Links</h3>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Our Work</a></li>
+            <li><a href="volunteer.html">Call for Volunteers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__title">Connect With Us</h3>
+          <ul class="footer__links">
+            <li><a href="#" data-config="linkedin">LinkedIn</a></li>
+            <li><a href="#" data-config="facebook">Facebook</a></li>
+            <li><a href="#" data-config="email" data-show-value="true">Email Us</a></li>
+            <li><a href="contact.html#whatsapp">WhatsApp Lines</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        &copy; <span data-config="year">2026</span> Friends Without Borders Cameroon (FWBC).
+        Together, We Make a Difference.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Load configuration first, then main interactive JavaScript -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

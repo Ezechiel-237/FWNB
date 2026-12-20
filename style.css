@@ -1,0 +1,982 @@
+/*
+ * ============================================================================
+ * FRIENDS WITHOUT BORDERS CAMEROON (FWBC) — Main Stylesheet
+ * ============================================================================
+ * Purpose:
+ *   Defines the visual design system, responsive layout grids, navigation bar,
+ *   cards, forms, gallery lightbox, and footer shared by every page.
+ *
+ * Guide for Junior Developers:
+ *   - Colors and spacing are stored as CSS Variables inside ":root" below.
+ *   - Changing a variable in ":root" updates that color across the whole site.
+ *   - Mobile responsiveness rules are at the bottom under "@media".
+ * ============================================================================
+ */
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS (CSS VARIABLES)
+   Used to keep brand colors, shadows, and rounded corners consistent.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand Colors inspired by the FWBC logo, poster, and volunteer vests */
+  --color-primary: #0b3b8c;       /* Deep Royal Blue (header, headings, links) */
+  --color-primary-dark: #072863;  /* Darker Blue for hover states & footer */
+  --color-primary-light: #e8f0fe; /* Soft Blue tint for badges & backgrounds */
+  --color-green: #138a36;         /* Volunteer Vest & WhatsApp Green */
+  --color-green-dark: #0e6b29;    /* Darker Green for button hover */
+  --color-red: #d62828;           /* Action Red from Call for Volunteers poster */
+  --color-red-dark: #b01e1e;      /* Darker Red for hover */
+  --color-gold: #f4b400;          /* Warm Gold accent from logo bracelets */
+
+  /* Neutral Surface & Text Colors */
+  --color-bg: #f6f9fc;            /* Light page background */
+  --color-surface: #ffffff;       /* White card background */
+  --color-text: #14213d;          /* Main readable dark text */
+  --color-text-muted: #4a5568;    /* Secondary/subtitle text */
+  --color-border: #dce4f0;        /* Subtle card & input border */
+
+  /* Typography & Layout Measurements */
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --container-max: 1180px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  /* Elevation Shadows */
+  --shadow-sm: 0 2px 8px rgba(11, 59, 140, 0.06);
+  --shadow-md: 0 8px 24px rgba(11, 59, 140, 0.10);
+  --shadow-lg: 0 16px 40px rgba(11, 59, 140, 0.14);
+
+  /* Smooth animation timing */
+  --transition: 0.25s ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. BASE RESET & GLOBAL TYPOGRAPHY
+   Ensures consistent box sizing and readable text across all browsers.
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Make all images scale cleanly inside their containers */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Reusable centered page container */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Standard vertical padding for major page sections */
+.section {
+  padding: 4.5rem 0;
+}
+
+/* Alternating white background section for visual rhythm */
+.section--white {
+  background-color: var(--color-surface);
+}
+
+/* Soft tinted background section */
+.section--tinted {
+  background: linear-gradient(180deg, #eef4ff 0%, #f6f9fc 100%);
+}
+
+/* --------------------------------------------------------------------------
+   3. SECTION HEADINGS & BADGES
+   Reusable title block used at the top of sections on every page.
+   -------------------------------------------------------------------------- */
+.section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3rem;
+}
+
+.section-badge {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. BUTTONS
+   Reusable primary, secondary, green (WhatsApp), and red (CTA) buttons.
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.98rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition), background-color var(--transition),
+    box-shadow var(--transition), color var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn--red {
+  background-color: var(--color-red);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--red:hover {
+  background-color: var(--color-red-dark);
+}
+
+.btn--green {
+  background-color: var(--color-green);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--green:hover {
+  background-color: var(--color-green-dark);
+}
+
+.btn--outline {
+  background-color: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn--outline-white {
+  background-color: transparent;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.btn--outline-white:hover {
+  background-color: #ffffff;
+  color: var(--color-primary-dark);
+}
+
+/* --------------------------------------------------------------------------
+   5. NAVIGATION BAR (HEADER)
+   Sticky top bar with organization logo, links, and mobile menu toggle.
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+  gap: 1rem;
+}
+
+/* Brand logo + name on the left side of the navbar */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand__logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary-light);
+  background-color: #ffffff;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand__name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+
+.brand__tagline {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-green);
+  letter-spacing: 0.03em;
+}
+
+/* Navigation links list */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-link {
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+/* Highlighted Volunteer button inside navbar */
+.nav-link--cta {
+  background-color: var(--color-red);
+  color: #ffffff !important;
+  margin-left: 0.35rem;
+}
+
+.nav-link--cta:hover,
+.nav-link--cta.active {
+  background-color: var(--color-red-dark);
+}
+
+/* Mobile hamburger button (hidden on desktop, shown on small screens) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.nav-toggle__bar {
+  width: 100%;
+  height: 2.5px;
+  background-color: var(--color-primary-dark);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+/* --------------------------------------------------------------------------
+   6. HERO & PAGE BANNER SECTIONS
+   Main visual introduction on the Home page and top headers on sub-pages.
+   -------------------------------------------------------------------------- */
+.hero {
+  background: linear-gradient(135deg, #072863 0%, #0b3b8c 55%, #138a36 100%);
+  color: #ffffff;
+  padding: 4.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 1.1rem;
+}
+
+.hero__title {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.hero__subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1.8rem;
+  max-width: 580px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hero__media {
+  position: relative;
+}
+
+.hero__image-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 4px solid rgba(255, 255, 255, 0.25);
+  box-shadow: var(--shadow-lg);
+  background-color: #ffffff;
+}
+
+.hero__image-card img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.hero__caption {
+  padding: 0.75rem 1rem;
+  background-color: #ffffff;
+  color: var(--color-primary-dark);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Compact page header banner used on Work, Volunteer, and Contact pages */
+.page-hero {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 70%, var(--color-green) 100%);
+  color: #ffffff;
+  padding: 3.5rem 0;
+  text-align: center;
+}
+
+.page-hero__title {
+  font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+  font-weight: 800;
+  margin-bottom: 0.65rem;
+}
+
+.page-hero__subtitle {
+  max-width: 680px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.05rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. CARDS & GRIDS (PILLARS, VISION/MISSION/VALUES, WORK GALLERY)
+   Flexible responsive CSS grids for content blocks.
+   -------------------------------------------------------------------------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* Standard white card */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Colored top accent bars for the 4 Pillars cards */
+.pillar-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pillar-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background-color: var(--color-primary);
+}
+
+.pillar-card--red::before {
+  background-color: var(--color-red);
+}
+
+.pillar-card--green::before {
+  background-color: var(--color-green);
+}
+
+.pillar-card--gold::before {
+  background-color: var(--color-gold);
+}
+
+.pillar-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.pillar-card--red .pillar-card__icon {
+  background-color: #fdeaea;
+  color: var(--color-red);
+}
+
+.pillar-card--green .pillar-card__icon {
+  background-color: #e7f6ec;
+  color: var(--color-green);
+}
+
+.pillar-card--gold .pillar-card__icon {
+  background-color: #fff6db;
+  color: #b78100;
+}
+
+.pillar-card__title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+
+.pillar-card__text {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* Core Values badge list */
+.values-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.value-chip {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+/* Bullet list for Mission points */
+.mission-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.mission-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: var(--color-text-muted);
+}
+
+.mission-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--color-green);
+  font-weight: 800;
+}
+
+/* --------------------------------------------------------------------------
+   8. WORK GALLERY, FILTER BUTTONS & LIGHTBOX MODAL
+   Styles for displaying field photos and zooming into any photo on click.
+   -------------------------------------------------------------------------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 2.25rem;
+}
+
+.filter-btn {
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.gallery-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.gallery-card.is-hidden {
+  display: none;
+}
+
+.gallery-card__img-wrap {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #e9eef7;
+}
+
+.gallery-card__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.gallery-card:hover .gallery-card__img-wrap img {
+  transform: scale(1.04);
+}
+
+.gallery-card__body {
+  padding: 1.15rem;
+}
+
+.gallery-card__tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-green);
+  margin-bottom: 0.35rem;
+}
+
+.gallery-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.3rem;
+}
+
+.gallery-card__desc {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* Fullscreen Lightbox overlay when a visitor clicks a gallery photo */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: rgba(7, 17, 38, 0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox__dialog {
+  position: relative;
+  max-width: 880px;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.lightbox__img {
+  width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  background-color: #0e1628;
+}
+
+.lightbox__caption {
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--color-primary-dark);
+  font-size: 1.4rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   9. VOLUNTEER POSTER & FORMS
+   Clean form inputs, validation alerts, and Call for Volunteers poster display.
+   -------------------------------------------------------------------------- */
+.poster-frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  background-color: #ffffff;
+}
+
+.poster-frame img {
+  width: 100%;
+  height: auto;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background-color: #e7f6ec;
+  color: var(--color-green-dark);
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.status-pill__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--color-green);
+}
+
+.form-group {
+  margin-bottom: 1.15rem;
+}
+
+.form-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  margin-bottom: 0.4rem;
+  color: var(--color-primary-dark);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.96rem;
+  color: var(--color-text);
+  background-color: #ffffff;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(11, 59, 140, 0.14);
+}
+
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Feedback box shown after submitting a form */
+.form-feedback {
+  display: none;
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-feedback.show {
+  display: block;
+}
+
+.form-feedback--success {
+  background-color: #e7f6ec;
+  color: #0b5d23;
+  border: 1px solid #a6dfb7;
+}
+
+.form-feedback--error {
+  background-color: #fdeaea;
+  color: #9e1b1b;
+  border: 1px solid #f4b6b6;
+}
+
+/* --------------------------------------------------------------------------
+   10. CONTACT CARDS & CALL-TO-ACTION BANNER
+   -------------------------------------------------------------------------- */
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.contact-item__icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  font-weight: 800;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.contact-item__icon--whatsapp {
+  background-color: #e7f6ec;
+  color: var(--color-green);
+}
+
+.cta-banner {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-green) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.cta-banner__title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+.cta-banner__text {
+  max-width: 640px;
+  margin: 0 auto 1.6rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* --------------------------------------------------------------------------
+   11. FOOTER
+   Bottom section shared across every page with links and organization info.
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-primary-dark);
+  color: rgba(255, 255, 255, 0.88);
+  padding: 3.5rem 0 1.5rem;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.footer__title {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 0.85rem;
+}
+
+.footer__links {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.footer__links a:hover {
+  color: var(--color-gold);
+  text-decoration: underline;
+}
+
+.footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 1.25rem;
+  text-align: center;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* --------------------------------------------------------------------------
+   12. MOBILE & TABLET RESPONSIVENESS (@media QUERIES)
+   Adjusts grids and navigation cleanly for tablets and smartphones.
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .hero__grid,
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3,
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 3.25rem 0;
+  }
+
+  /* Show hamburger button and turn nav-menu into a dropdown drawer */
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    padding: 1rem 1.25rem;
+    gap: 0.4rem;
+    display: none;
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-link--cta {
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+}

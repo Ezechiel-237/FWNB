@@ -1,0 +1,363 @@
+<!--
+  ============================================================================
+  FRIENDS WITHOUT BORDERS CAMEROON (FWBC) — Our Work Page (work.html)
+  ============================================================================
+  Purpose:
+    Showcases the real community work done by FWBC volunteers across Douala.
+    Includes category filter buttons (powered by initGalleryFilters in main.js)
+    and click-to-zoom photo previews (powered by initLightbox in main.js).
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic metadata for character encoding and mobile responsiveness -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Explore the community cleanup drives, sensitization outreach, and volunteer projects of Friends Without Borders Cameroon (FWBC)."
+  >
+  <title>Friends Without Borders Cameroon (FWBC) | Our Work</title>
+
+  <!-- Organization logo used as browser tab icon (favicon) -->
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg">
+
+  <!-- Modern Google Font with clean fallbacks defined in css/style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Shared stylesheet controlling layout, colors, and responsive design -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       SITE HEADER & NAVIGATION BAR
+       Shared top bar with organization logo, page links, and mobile menu toggle.
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <img
+          src="assets/images/logo.jpeg"
+          alt="Friends Without Borders Cameroon official globe and hands logo"
+          class="brand__logo"
+        >
+        <div class="brand__text">
+          <span class="brand__name">Friends Without Borders</span>
+          <span class="brand__tagline">Cameroon (FWBC) • Douala</span>
+        </div>
+      </a>
+
+      <!-- Hamburger toggle button shown only on mobile screens -->
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <!-- Main navigation links (active class is updated by js/main.js) -->
+      <nav aria-label="Main Navigation">
+        <ul id="nav-menu" class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="work.html" class="nav-link active">Our Work</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="volunteer.html" class="nav-link nav-link--cta">Call for Volunteers</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         PAGE HEADER BANNER
+         Introduces the Our Work page to visitors.
+         ====================================================================== -->
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="page-hero__title">Our Work in the Community</h1>
+        <p class="page-hero__subtitle">
+          See how Friends Without Borders Cameroon volunteers turn compassion into
+          action across Douala through sanitation drives, sensitization, and collective service.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         INTERACTIVE WORK GALLERY SECTION
+         Filter buttons match `data-category` attributes on each gallery card.
+         Clicking any photo card opens the fullscreen Lightbox modal.
+         ====================================================================== -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Field Activities</span>
+          <h2 class="section-title">Photo Highlights of Work Done</h2>
+          <p class="section-subtitle">
+            Filter by activity type below or click any picture to view it full-size.
+          </p>
+        </div>
+
+        <!-- Category filter buttons controlled by initGalleryFilters() in main.js -->
+        <div class="filter-bar" role="group" aria-label="Filter work photos by category">
+          <button class="filter-btn active" type="button" data-filter="all">All Activities</button>
+          <button class="filter-btn" type="button" data-filter="sanitation">Sanitation Drives</button>
+          <button class="filter-btn" type="button" data-filter="outreach">Community Outreach</button>
+          <button class="filter-btn" type="button" data-filter="team">Volunteer Team</button>
+        </div>
+
+        <!-- Responsive 3-column photo grid -->
+        <div class="grid-3">
+          <!-- Photo 1: Drainage cleanup -->
+          <article class="gallery-card" data-category="sanitation">
+            <div class="gallery-card__img-wrap">
+              <img
+                src="assets/images/cleanup-drainage.jpeg"
+                alt="FWBC volunteers in green vests removing plastic waste from roadside drainage"
+              >
+            </div>
+            <div class="gallery-card__body">
+              <span class="gallery-card__tag">Sanitation Drive</span>
+              <h3 class="gallery-card__title">Drainage &amp; Gutter Clearing</h3>
+              <p class="gallery-card__desc">
+                Volunteers removing clogged plastic and debris from roadside gutters
+                to prevent flooding and improve neighborhood hygiene.
+              </p>
+            </div>
+          </article>
+
+          <!-- Photo 2: Street & water puddle cleanup -->
+          <article class="gallery-card" data-category="sanitation">
+            <div class="gallery-card__img-wrap">
+              <img
+                src="assets/images/cleanup-street-puddle.jpeg"
+                alt="FWBC volunteers collecting plastic bags and litter from a flooded roadside"
+              >
+            </div>
+            <div class="gallery-card__body">
+              <span class="gallery-card__tag">Sanitation Drive</span>
+              <h3 class="gallery-card__title">Roadside &amp; Storm Drain Cleanup</h3>
+              <p class="gallery-card__desc">
+                Hands-on waste removal along busy neighborhood streets using protective
+                gloves and collection bags.
+              </p>
+            </div>
+          </article>
+
+          <!-- Photo 3: Neighborhood market/shopfront cleanup -->
+          <article class="gallery-card" data-category="sanitation">
+            <div class="gallery-card__img-wrap">
+              <img
+                src="assets/images/cleanup-neighborhood.jpeg"
+                alt="FWBC volunteer picking up litter near local community shops"
+              >
+            </div>
+            <div class="gallery-card__body">
+              <span class="gallery-card__tag">Sanitation Drive</span>
+              <h3 class="gallery-card__title">Neighborhood Street Sweeping</h3>
+              <p class="gallery-card__desc">
+                Keeping residential walkways and commercial fronts clean and safe for
+                families and traders.
+              </p>
+            </div>
+          </article>
+
+          <!-- Photo 4: Hardware shop outreach -->
+          <article class="gallery-card" data-category="outreach">
+            <div class="gallery-card__img-wrap">
+              <img
+                src="assets/images/outreach-hardware-shop.jpeg"
+                alt="FWBC volunteer engaging in sensitization dialogue with a local shopkeeper"
+              >
+            </div>
+            <div class="gallery-card__body">
+              <span class="gallery-card__tag">Community Outreach</span>
+              <h3 class="gallery-card__title">Local Trader Sensitization</h3>
+              <p class="gallery-card__desc">
+                Direct conversations with local business owners on waste management,
+                community care, and neighborhood partnerships.
+              </p>
+            </div>
+          </article>
+
+          <!-- Photo 5: Salon / youth outreach -->
+          <article class="gallery-card" data-category="outreach">
+            <div class="gallery-card__img-wrap">
+              <img
+                src="assets/images/outreach-salon.jpeg"
+                alt="FWBC volunteer speaking with young women inside a local salon during outreach"
+              >
+            </div>
+            <div class="gallery-card__body">
+              <span class="gallery-card__tag">Community Outreach</span>
+              <h3 class="gallery-card__title">Door-to-Door Youth &amp; Shop Outreach</h3>
+              <p class="gallery-card__desc">
+                Reaching young entrepreneurs and community members directly where
+                they live and work to share our mission.
+              </p>
+            </div>
+          </article>
+
+          <!-- Photo 6: Group photo with bags of collected waste -->
+          <article class="gallery-card" data-category="team">
+            <div class="gallery-card__img-wrap">
+              <img
+                src="assets/images/team-cleanup-group.jpeg"
+                alt="FWBC volunteers lined up together with filled waste bags after a cleanup campaign"
+              >
+            </div>
+            <div class="gallery-card__body">
+              <span class="gallery-card__tag">Volunteer Team</span>
+              <h3 class="gallery-card__title">Collective Cleanup Impact</h3>
+              <p class="gallery-card__desc">
+                Our volunteer team standing proudly beside dozens of collected waste
+                bags at the end of a community action day.
+              </p>
+            </div>
+          </article>
+
+          <!-- Photo 7: Official FWBC team banner photo -->
+          <article class="gallery-card" data-category="team">
+            <div class="gallery-card__img-wrap">
+              <img
+                src="assets/images/team-banner.jpeg"
+                alt="Friends Without Borders Cameroon volunteers posing with the official Vision and Mission banner"
+              >
+            </div>
+            <div class="gallery-card__body">
+              <span class="gallery-card__tag">Volunteer Team</span>
+              <h3 class="gallery-card__title">FWBC Douala Mobilization Team</h3>
+              <p class="gallery-card__desc">
+                Volunteers united behind our official Vision, Mission, and Core Values
+                banner before heading into the field.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HOW OUR WORK CONNECTS TO OUR 4 PILLARS
+         Summarizes how field projects support every pillar of FWBC.
+         ====================================================================== -->
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Impact Framework</span>
+          <h2 class="section-title">Every Action Serves Our 4 Pillars</h2>
+          <p class="section-subtitle">
+            Each activity is designed to create measurable, lasting change in Douala.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card pillar-card">
+            <h3 class="pillar-card__title">Clean Spaces for the Elderly &amp; Vulnerable</h3>
+            <p class="pillar-card__text">
+              Cleaner streets and unblocked drains reduce health risks for elderly
+              residents and vulnerable families while building supportive community ties.
+            </p>
+          </article>
+
+          <article class="card pillar-card pillar-card--green">
+            <h3 class="pillar-card__title">Sensitization &amp; Youth Empowerment</h3>
+            <p class="pillar-card__text">
+              Field outreach builds leadership among young volunteers and sparks
+              practical conversations on public health and social responsibility.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VOLUNTEER CALL-TO-ACTION BANNER
+         ====================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <h2 class="cta-banner__title">Want to Join Our Next Community Drive?</h2>
+          <p class="cta-banner__text">
+            Our volunteer recruitment is open and ongoing. Your time and commitment
+            create a greater impact for Douala.
+          </p>
+          <a href="volunteer.html" class="btn btn--red">Go to Call for Volunteers</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER
+       Organization summary, page links, and social links populated from config.js.
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <h3 class="footer__title">Friends Without Borders Cameroon (FWBC)</h3>
+          <p>
+            Together for a more united, caring and inclusive society. Serving Douala
+            through care for the elderly, volunteerism, sensitization, and empowerment.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer__title">Quick Links</h3>
+          <ul class="footer__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Our Work</a></li>
+            <li><a href="volunteer.html">Call for Volunteers</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__title">Connect With Us</h3>
+          <ul class="footer__links">
+            <li><a href="#" data-config="linkedin">LinkedIn</a></li>
+            <li><a href="#" data-config="facebook">Facebook</a></li>
+            <li><a href="#" data-config="email" data-show-value="true">Email Us</a></li>
+            <li><a href="contact.html#whatsapp">WhatsApp Lines</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        &copy; <span data-config="year">2026</span> Friends Without Borders Cameroon (FWBC).
+        Together, We Make a Difference.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       FULLSCREEN PHOTO LIGHTBOX MODAL
+       Populated dynamically by initLightbox() in js/main.js when clicking a photo.
+       ======================================================================== -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Photo Preview">
+    <div class="lightbox__dialog">
+      <button id="lightbox-close" class="lightbox__close" type="button" aria-label="Close preview">
+        &times;
+      </button>
+      <img id="lightbox-img" class="lightbox__img" src="" alt="">
+      <div id="lightbox-caption" class="lightbox__caption"></div>
+    </div>
+  </div>
+
+  <!-- Load configuration first, then main interactive JavaScript -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
